@@ -1,5 +1,12 @@
 from flask import Flask, render_template, request, redirect
 import psycopg2
+import os
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+postgre_pass = os.getenv("POSTGRES_PASS")
 
 app = Flask(__name__)
 
@@ -9,7 +16,7 @@ def get_connection():
         port=5432,
         database="bedlattice",   # your database name
         user="postgres",
-        password="saksham"
+        password= postgre_pass
     )
 
 @app.route("/")
