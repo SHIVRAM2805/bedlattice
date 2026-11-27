@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BedLattice</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f3f6f9; color: #1f2933; }
+        header { background: #0b5c75; color: white; padding: 16px 24px; }
+        header h1, header p { margin: 0 0 6px; }
+        nav a { color: white; margin-right: 18px; font-weight: bold; }
+        main { max-width: 900px; margin: 0 auto; padding: 16px; }
+        .cards { display: flex; gap: 16px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 160px; background: white; border-radius: 8px; padding: 16px; border-left: 5px solid #0b5c75; }
+        .card strong { display: block; font-size: 32px; margin-top: 6px; }
+        table { width: 100%; border-collapse: collapse; background: white; display: block; overflow-x: auto; }
+        thead, tbody { display: table; width: 100%; table-layout: fixed; min-width: 540px; }
+        th, td { border: 1px solid #d9e2ec; padding: 10px; text-align: left; overflow-wrap: anywhere; }
+        th { background: #e4eef3; }
+        .available { color: #0a7d33; font-weight: bold; }
+        .occupied { color: #b42318; font-weight: bold; }
+        form { background: white; padding: 16px; border-radius: 8px; }
+        form.inline { padding: 0; }
+        label { display: block; margin-bottom: 12px; font-weight: bold; }
+        input, select { display: block; width: 100%; margin-top: 4px; padding: 8px; }
+        button { background: #0b5c75; color: rgb(253, 247, 247); border: 0; border-radius: 5px; padding: 9px 16px; cursor: pointer; }
+        #message { background: #fff4ce; padding: 12px; border-radius: 6px; }
+        footer { text-align: center; padding: 20px; color: #627d98; }
+    </style>
+</head>         
+<body>
+    <header>
+        <h1>BedLattice</h1>
+        <p>Hospital Bed and Resource Management</p>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/patients">Patients</a>
+            <a href="/resources">Resources</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Dashboard</h2>
+        <section class="cards">
+            <div class="card">Total Beds <strong>{{ total }}</strong></div>
+            <div class="card">Available Beds <strong>{{ free }}</strong></div>
+            <div class="card">Occupied Beds <strong>{{ used }}</strong></div>
+        </section>
+
+        <h3>Bed Status</h3>
+        <table>
+            <thead><tr><th>Bed No.</th><th>Ward</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for bed in beds %}
+                <tr>
+                    <td>{{ bed[0] }}</td>
+                    <td>{{ bed[1] }}</td>
+                    <td class="{{ bed[2]|lower }}">{{ bed[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <footer>EDI Project 1 - Group 7</footer>
+</body>
+</html>

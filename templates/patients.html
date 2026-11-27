@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - BedLattice</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f3f6f9; color: #1f2933; }
+        header { background: #0b5c75; color: white; padding: 16px 24px; }
+        header h1, header p { margin: 0 0 6px; }
+        nav a { color: white; margin-right: 18px; font-weight: bold; }
+        main { max-width: 900px; margin: 0 auto; padding: 16px; }
+        .cards { display: flex; gap: 16px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 160px; background: white; border-radius: 8px; padding: 16px; border-left: 5px solid #0b5c75; }
+        .card strong { display: block; font-size: 32px; margin-top: 6px; }
+        table { width: 100%; border-collapse: collapse; background: white; display: block; overflow-x: auto; }
+        thead, tbody { display: table; width: 100%; table-layout: fixed; min-width: 540px; }
+        th, td { border: 1px solid #d9e2ec; padding: 10px; text-align: left; overflow-wrap: anywhere; }
+        th { background: #e4eef3; }
+        .available { color: #0a7d33; font-weight: bold; }
+        .occupied { color: #b42318; font-weight: bold; }
+        form { background: white; padding: 16px; border-radius: 8px; }
+        form.inline { padding: 0; }
+        label { display: block; margin-bottom: 12px; font-weight: bold; }
+        input, select { display: block; width: 100%; margin-top: 4px; padding: 8px; }
+        button { background: #0b5c75; color: white; border: 0; border-radius: 5px; padding: 9px 16px; cursor: pointer; }
+        #message { background: #fff4ce; padding: 12px; border-radius: 6px; }
+        footer { text-align: center; padding: 20px; color: #627d98; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BedLattice</h1>
+        <p>Hospital Bed and Resource Management</p>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/patients">Patients</a>
+            <a href="/resources">Resources</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Admit Patient</h2>
+        <form action="/admit" method="post">
+            <label>Patient Name <input type="text" name="patient" maxlength="100" required></label>
+            <label>Age <input type="number" name="age" min="0" max="120" required></label>
+            <label>Gender
+                <select name="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <label>Bed
+                <select name="bed" required>
+                    <option value="">Select a free bed</option>
+                    {% for bed in free_beds %}
+                    <option value="{{ bed[0] }}">{{ bed[1] }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit">Admit Patient</button>
+        </form>
+
+        <h3>Admitted Patients</h3>
+        <table>
+            <thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Bed</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ p[4] }}</td>
+                    <td>
+                        <form class="inline" action="/discharge/{{ p[0] }}" method="post">
+                            <button type="submit">Discharge</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <footer>EDI Project 1 - Group 7</footer>
+</body>
+</html>
